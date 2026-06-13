@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medidor de Energia com ESP32 e Blynk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio">
+      <span class="brand-icon">⚡</span>
+      <span><strong>IoT Energy Meter</strong><small>ESP32 + Blynk</small></span>
+    </a>
+    <nav>
+      <a href="#introducao">Introdução</a>
+      <a href="#esquema">Esquema</a>
+      <a href="#desenvolvimento">Desenvolvimento</a>
+      <a href="#blynk">Blynk</a>
+      <a href="#simulador">Simulador</a>
+      <a class="nav-btn" href="https://blynk.cloud/dashboard" target="_blank" rel="noopener">Acessar Blynk</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-text">
+      <p class="tag">ESP32 • ZMPT101B • ACS712 • LCD I2C • Blynk Cloud</p>
+      <h1>Medidor de Energia Elétrica com Monitoramento Remoto via IoT</h1>
+      <p>Site acadêmico explicando a razão, o desenvolvimento e o funcionamento completo do sistema de medição de tensão, corrente, potência, energia consumida e custo estimado.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#simulador">Abrir simulação interativa</a>
+        <a class="btn ghost" href="#esquema">Ver esquema elétrico</a>
+      </div>
+    </div>
+    <figure class="hero-card">
+      <img src="assets/06_circuito_blynk_funcionando.jpg" alt="Circuito na protoboard e dashboard do Blynk funcionando" />
+      <figcaption>Protótipo físico e resultado de medição no Blynk.</figcaption>
+    </figure>
+  </section>
+
+  <main>
+    <section id="introducao" class="section split">
+      <div>
+        <h2>1. Introdução e razão do projeto</h2>
+        <p>A energia elétrica é essencial para residências, comércios, laboratórios e indústrias. Entretanto, normalmente o usuário só percebe o impacto do consumo quando a conta chega no fim do mês. O objetivo deste projeto é antecipar essa informação, permitindo que tensão, corrente, potência, energia acumulada e valor estimado sejam acompanhados em tempo real.</p>
+        <p>A razão principal do sistema é transformar medições elétricas em dados úteis para tomada de decisão. Com o ESP32 conectado ao Blynk, o consumo deixa de ser apenas uma informação técnica e passa a ser uma ferramenta prática de economia, controle e conscientização energética.</p>
+        <p>O projeto também possui valor acadêmico, pois integra eletrônica, sensores, programação embarcada, comunicação Wi‑Fi, computação em nuvem e interface web/mobile em uma única aplicação funcional.</p>
+      </div>
+      <aside class="reason-box">
+        <h3>O que o sistema entrega?</h3>
+        <ul>
+          <li>Monitoramento local pelo display LCD.</li>
+          <li>Monitoramento remoto pelo Blynk.</li>
+          <li>Cálculo de potência instantânea.</li>
+          <li>Cálculo de energia acumulada em kWh.</li>
+          <li>Estimativa de custo com base na tarifa.</li>
+          <li>Base para alertas, relatórios e automação futura.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h2>2. Fundamentação do sistema</h2>
+      <div class="cards five">
+        <article><span>🌐</span><h3>Internet das Coisas</h3><p>Permite conectar dispositivos físicos à internet para coletar, transmitir e visualizar dados em tempo real.</p></article>
+        <article><span>🧠</span><h3>Sistema embarcado</h3><p>O ESP32 executa uma função específica: ler sensores, processar dados e enviar informações para a nuvem.</p></article>
+        <article><span>📡</span><h3>ESP32</h3><p>Microcontrolador com Wi‑Fi, entradas analógicas, baixo custo e compatibilidade com Arduino IDE.</p></article>
+        <article><span>📊</span><h3>Blynk</h3><p>Plataforma IoT usada para criar dashboard, visualizar dados e controlar comandos remotamente.</p></article>
+        <article><span>💡</span><h3>Eficiência energética</h3><p>Ao medir o consumo em tempo real, o usuário consegue identificar desperdícios e reduzir custos.</p></article>
+      </div>
+    </section>
+
+    <section id="esquema" class="section image-section">
+      <div class="section-title-row">
+        <div>
+          <h2>3. Esquema elétrico — Medidor de Energia ESP32 com Blynk</h2>
+          <p>A ordem visual abaixo segue a sequência do projeto: primeiro o circuito elétrico, depois o ESP32, a programação, o painel Blynk e, por fim, o funcionamento integrado.</p>
+        </div>
+      </div>
+      <figure class="wide-figure">
+        <img src="assets/01_esquema_eletrico.jpg" alt="Esquema elétrico do medidor de energia com ESP32, ZMPT101B, ACS712 e LCD I2C" />
+        <figcaption>1. Esquema elétrico: o ZMPT101B mede tensão, o ACS712 mede corrente, o ESP32 processa os sinais e o LCD I2C exibe os dados localmente.</figcaption>
+      </figure>
+      <div class="numbered-grid">
+        <article><b>1</b><h3>ESP32</h3><p>Unidade central de processamento e comunicação Wi‑Fi.</p></article>
+        <article><b>2</b><h3>ZMPT101B</h3><p>Sensor responsável pela leitura da tensão alternada da rede.</p></article>
+        <article><b>3</b><h3>ACS712</h3><p>Sensor de corrente baseado no efeito Hall.</p></article>
+        <article><b>4</b><h3>LCD I2C 16x2</h3><p>Interface local para visualização das medições.</p></article>
+        <article><b>5</b><h3>Tomada com interruptor</h3><p>Ponto de entrada da carga e da alimentação monitorada.</p></article>
+        <article><b>6</b><h3>Alimentação USB 5V</h3><p>Fonte de alimentação do ESP32 e dos módulos eletrônicos.</p></article>
+      </div>
+    </section>
+
+    <section class="section media-pair">
+      <figure>
+        <img src="assets/02_datasheet_esp32.jpg" alt="Data sheet e pinagem do ESP32" />
+        <figcaption>2. Data Sheet — ESP32: pinagem usada como referência para GPIO 34, GPIO 35, SDA e SCL.</figcaption>
+      </figure>
+      <div>
+        <h2>4. Por que usar o ESP32?</h2>
+        <p>O ESP32 foi escolhido porque reúne processamento, conectividade Wi‑Fi e entradas analógicas no mesmo módulo. Isso reduz o custo do projeto e facilita a montagem, pois não é necessário adicionar um módulo externo de comunicação.</p>
+        <p>No circuito, o GPIO 35 recebe o sinal do sensor de tensão ZMPT101B e o GPIO 34 recebe o sinal do sensor de corrente ACS712. Já o display LCD utiliza comunicação I2C, com SDA no GPIO 21 e SCL no GPIO 22.</p>
+      </div>
+    </section>
+
+    <section id="desenvolvimento" class="section media-pair reverse">
+      <div>
+        <h2>5. Desenvolvimento do firmware</h2>
+        <p>A programação foi feita na Arduino IDE. O firmware inicializa o LCD, configura os sensores, conecta o ESP32 ao Wi‑Fi, autentica o dispositivo no Blynk e inicia um ciclo contínuo de leitura e envio de dados.</p>
+        <p>O programa realiza a leitura dos sensores, aplica calibração, calcula potência, acumula energia em kWh e estima o custo em reais. Também há lógica para suavizar leituras, evitar ruídos e preservar dados importantes na EEPROM, como calibração, energia acumulada e custo.</p>
+        <p>Essa etapa é fundamental porque o sensor sozinho não entrega informação pronta. O código transforma sinais analógicos em valores compreensíveis para o usuário.</p>
+      </div>
+      <figure>
+        <img src="assets/03_programacao_arduino.jpg" alt="Código do medidor de energia aberto na Arduino IDE" />
+        <figcaption>3. Programação Arduino: firmware responsável por leitura, cálculo, LCD, EEPROM, Wi‑Fi e Blynk.</figcaption>
+      </figure>
+    </section>
+
+    <section id="blynk" class="section blynk-section">
+      <h2>6. Plataforma Blynk</h2>
+      <p>O Blynk funciona como a camada de supervisão remota. O ESP32 envia os dados para o servidor em nuvem, e o usuário acessa essas informações por navegador ou aplicativo. Assim, é possível acompanhar a instalação mesmo longe do protótipo.</p>
+      <div class="dashboard-grid">
+        <figure>
+          <img src="assets/04_plataforma_blynk_dashboard.jpg" alt="Dashboard do Blynk com medidores de tensão, corrente, potência, energia e custo" />
+          <figcaption>4. Plataforma Blynk — dashboard com tensão, corrente, potência, energia consumida e custo.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/05_plataforma_blynk_dispositivos.jpg" alt="Tela de dispositivos do Blynk Console" />
+          <figcaption>4.1 Blynk Console — dispositivo IoT FMF Medição de Energia online.</figcaption>
+        </figure>
+      </div>
+      <div class="explain-box">
+        <h3>Como ocorre a comunicação?</h3>
+        <p>O ESP32 coleta os dados nos sensores, processa localmente e envia os valores por Wi‑Fi ao Blynk Cloud. O servidor organiza os datastreams e apresenta os dados no dashboard. No painel, o usuário consegue observar valores instantâneos, acompanhar históricos e executar comandos como reset ou calibração.</p>
+        <a class="btn" href="https://blynk.cloud/dashboard" target="_blank" rel="noopener">Acessar painel Blynk</a>
+      </div>
+    </section>
+
+    <section class="section image-section">
+      <h2>7. Funcionamento integrado do protótipo</h2>
+      <figure class="wide-figure">
+        <img src="assets/06_circuito_blynk_funcionando.jpg" alt="Circuito na protoboard e dashboard Blynk funcionando" />
+        <figcaption>5. Circuito na protoboard e resultado de medição no Blynk. A imagem mostra a relação entre o protótipo físico e a visualização remota.</figcaption>
+      </figure>
+      <div class="flow">
+        <span>Sensores</span><b>→</b><span>ESP32</span><b>→</b><span>Wi‑Fi</span><b>→</b><span>Blynk Cloud</span><b>→</b><span>Celular / Navegador</span>
+      </div>
+      <p>O funcionamento completo pode ser entendido como um fluxo de aquisição, processamento e visualização. Primeiro, os sensores convertem grandezas elétricas em sinais analógicos. Depois, o ESP32 lê esses sinais e calcula as grandezas de interesse. Por fim, os resultados são exibidos no LCD e enviados ao Blynk para monitoramento remoto.</p>
+    </section>
+
+    <section id="simulador" class="section simulator">
+      <div class="sim-head">
+        <div>
+          <h2>8. Simulação interativa</h2>
+          <p>Altere tensão, corrente, tempo e tarifa para visualizar os cálculos de potência, energia e custo estimado.</p>
+        </div>
+        <span class="badge">Interativo</span>
+      </div>
+      <div class="sim-grid">
+        <label>Tensão RMS (V)<input id="voltage" type="range" min="0" max="250" value="127"><output id="voltageOut">127 V</output></label>
+        <label>Corrente RMS (A)<input id="current" type="range" min="0" max="30" step="0.01" value="0.20"><output id="currentOut">0.20 A</output></label>
+        <label>Tempo de uso (h)<input id="hours" type="range" min="0" max="24" step="0.5" value="8"><output id="hoursOut">8 h</output></label>
+        <label>Tarifa (R$/kWh)<input id="rate" type="number" min="0" step="0.01" value="0.84"></label>
+      </div>
+      <div class="results">
+        <div><small>Potência</small><strong id="powerResult">0 W</strong></div>
+        <div><small>Energia</small><strong id="energyResult">0 kWh</strong></div>
+        <div><small>Custo estimado</small><strong id="costResult">R$ 0,00</strong></div>
+      </div>
+    </section>
+
+    <section class="section conclusion">
+      <h2>9. Conclusão</h2>
+      <p>O medidor de energia com ESP32 e Blynk demonstra uma aplicação prática de IoT para eficiência energética. O projeto mede grandezas elétricas, calcula consumo e custo, exibe dados localmente e permite acompanhamento remoto. Com isso, o usuário passa a compreender melhor seu consumo e pode agir para reduzir desperdícios.</p>
+      <p>Como evolução, o sistema pode receber banco de dados histórico, relatórios automáticos, alertas por e-mail ou WhatsApp, acionamento de relés e integração com plataformas como Node‑RED, MQTT ou dashboards próprios.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto Acadêmico — Medidor de Energia utilizando ESP32 e Plataforma Blynk | Desenvolvido por Fábio Xavier Dantas</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
